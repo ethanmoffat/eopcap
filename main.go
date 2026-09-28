@@ -448,7 +448,6 @@ func dumpPacketData(packet eolib_net.Packet, decoded []byte, outdir string) (err
 		return
 	}
 
-	model.Marshal(path.Join(outdir, model.Family+model.Action+".json"), flags.Overwrite)
-
+	err = model.Marshal(path.Join(outdir, model.Family+model.Action+".json"), flags.Overwrite)
 	return
 }

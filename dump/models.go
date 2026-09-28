@@ -35,16 +35,9 @@ type DumpProperty struct {
 }
 
 func (dm *DumpModel) Marshal(filepath string, overwrite bool) (err error) {
-	parts := strings.Split(filepath, "/")
-	tmpPath := ""
-	for i := range parts {
-		if i != len(parts)-1 {
-			tmpPath = path.Join(tmpPath, parts[i])
-			_, tmperr := os.Stat(tmpPath)
-			if os.IsNotExist(tmperr) {
-				os.Mkdir(tmpPath, 0755)
-			}
-		}
+	// MkdirAll keeps the root of absolute paths, which rebuilding the path from its "/"-separated parts dropped
+	if err = os.MkdirAll(path.Dir(filepath), 0755); err != nil {
+		return
 	}
 
 	if strings.HasSuffix(filepath, ".json") {
