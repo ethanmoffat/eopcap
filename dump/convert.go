@@ -83,6 +83,12 @@ func getChildrenFromStruct(reflectValue reflect.Value) (properties []DumpPropert
 			} else {
 				dumpProperty.TypeName = qualifiedName(structFieldValue.Elem().Type())
 			}
+
+			if !structFieldValue.IsNil() && structFieldValue.Elem().Kind() == reflect.Struct {
+				dumpProperty.Optional = true
+				dumpProperty.Children = getChildrenFromStruct(structFieldValue)
+				break
+			}
 			dumpProperty.Optional, dumpProperty.Value = fieldValue(structFieldValue)
 		default:
 			dumpProperty.TypeName = qualifiedName(structFieldValue.Type())
